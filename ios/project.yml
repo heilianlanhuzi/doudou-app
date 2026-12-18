@@ -1,0 +1,30 @@
+name: Doudou
+options:
+  deploymentTarget:
+    iOS: "26.0"
+targets:
+  Doudou:
+    type: application
+    platform: iOS
+    sources:
+      - Sources
+      - path: ../豆豆的温馨卧室日常.png
+        buildPhase: resources
+      - path: ../豆豆狗狗角色设定集.png
+        buildPhase: resources
+      - path: ../豆豆的家·场景元素拆分.png
+        buildPhase: resources
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.doudou.petalarm
+        SWIFT_VERSION: "5.0"
+        GENERATE_INFOPLIST_FILE: YES
+        INFOPLIST_KEY_CFBundleDisplayName: 豆豆
+        INFOPLIST_KEY_NSAlarmKitUsageDescription: 豆豆需要设置系统闹钟，按你选择的时间提醒起床。
+        INFOPLIST_KEY_UILaunchScreen_Generation: YES
+        TARGETED_DEVICE_FAMILY: "1"
+schemes:
+  Doudou:
+    build:
+      targets:
+        Doudou: all

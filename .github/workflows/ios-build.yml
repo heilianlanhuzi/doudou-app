@@ -1,0 +1,31 @@
+name: Doudou native iOS build
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'ios/**'
+      - '.github/workflows/ios-build.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: macos-26
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verify original artwork
+        run: |
+          test "$(git hash-object '豆豆狗狗角色设定集.png')" = cbfa47d68db5ec000bedc4ec44b2ad9dccbc284b
+          test "$(git hash-object '豆豆的家·场景元素拆分.png')" = 44ea0d0b077a7dfb96f52ab5f4db616ac274904f
+          test "$(git hash-object '豆豆的温馨卧室日常.png')" = c61ab30ca8c7a3e7625c076f75e53e86f8435ccf
+      - name: Generate Xcode project
+        run: |
+          xcodebuild -version
+          brew install xcodegen
+          cd ios
+          xcodegen generate
+      - name: Compile native simulator app
+        run: |
+          xcodebuild -project ios/Doudou.xcodeproj -scheme Doudou -configuration Debug -sdk iphonesimulator -destination 'generic/platform=iOS Simulator' -derivedData /tmp/doudou-build CODE_SIGNING_ALLOWED=NO build
+          test -d /tmp/doudou-build/Build/Products/Debug-iphonesimulator/Doudou.app
